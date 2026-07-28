@@ -1,0 +1,4 @@
+import 'dotenv/config';
+import { z } from 'zod';
+const schema=z.object({NODE_ENV:z.enum(['development','test','production']).default('development'),PORT:z.coerce.number().default(8080),PUBLIC_BASE_URL:z.string().url(),TIMEZONE:z.string().default('Asia/Taipei'),LINE_CHANNEL_SECRET:z.string().min(1),LINE_CHANNEL_ACCESS_TOKEN:z.string().min(1),SHOPIFY_WEBHOOK_SECRET:z.string().min(1),BTA_WEBHOOK_SECRET:z.string().optional().default(''),ADMIN_API_TOKEN:z.string().min(20),GOOGLE_CLOUD_PROJECT:z.string().optional(),FIRESTORE_DATABASE_ID:z.string().default('(default)'),STORE_NAME:z.string().default('Atelier'),STORE_URL:z.string().url(),STORE_ADDRESS:z.string(),STORE_HOURS:z.string(),RENTAL_COLLECTION_URL:z.string().url(),COUTURE_URL:z.string().url(),BOOKING_URL:z.string().url(),AI_TRY_ON_URL:z.string().url(),MAP_URL:z.string().url()});
+export const env=schema.parse(process.env);

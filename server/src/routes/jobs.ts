@@ -1,0 +1,1 @@
+import {Router} from 'express';import {env} from '../config/env.js';import {runReminders} from '../jobs/reminders.js';export const jobsRouter=Router();jobsRouter.post('/reminders',async(req,res)=>{if(req.header('authorization')!==`Bearer ${env.ADMIN_API_TOKEN}`)return res.status(401).json({error:'unauthorized'});res.json(await runReminders())});
